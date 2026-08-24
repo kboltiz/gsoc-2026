@@ -190,6 +190,15 @@ loop {
 
 Two behaviours came up that the five patterns do not quite describe: suspending a task without aborting it, which is how the arena freezes on pause and how an enemy's chase resumes with the wander it had built up; and tasks sharing one behaviour but keeping independent lifetimes, which is how a turret's bullets each end on whichever comes first, an enemy, a wall, or their own age.
 
+## Where Atmos pushed back
+
+While Spring behavior conveniently became a task that existed only till its target was reached, not everything dissolved into similar control flow. These are the places the port had to work around something, or where a Lua construct survived the rewrite intact.
+
+- **No conditional spawn.** A unit that should only start its ability loop under some condition has no direct way to say so, and the port works around it by spawning and returning early. The comment in `snake.atm` talks about this.
+- **Spawn order as an invariant.** The head must be spawned before its followers, or a follower reads a trail slot that is not written yet. That holds by construction and is stated with an `assert`, not by anything the language checks.
+- **One flag genuinely survived.** `needs_target` records whether an ability has to see an enemy before it fires. The priest was the first that does not, and no control-flow position expresses that, so it stayed a flag.
+- **pico is small by design.** Rotating a primitive is not possible, only a layer, so the spawn marker is drawn as a crossed pair. Several helpers LOVE2D ships had to be written before the comparison could start.
+
 ## Measurements
 
 Counted as in the Pingus study. Dense lines of code (non blank, non comment) over the whole span each section quotes: the enclosing function, callback or task, not the excerpt. *Phase vars* counts Lua variables whose only job is to record which phase the code is in. The Pingus paper calls these suspicious names: identifiers that look like verbs, statuses or counters and turn out to encode control-flow progression across callbacks.
@@ -235,4 +244,4 @@ The port covers all five evaluation areas from my proposal. What is left standin
 
 Thank you to Francisco Sant'Anna, who reviewed the port continuously rather than at milestones, and whose comments were consistently about whether a structure was right rather than whether it worked. Several sections of the evaluation exist because he pushed back on a version that ran fine and was still hiding a state machine in a variable. Learning a language with its author reading your code every week is an unusual way to do it, and a very fast one.
 
-Thank you to the LabLua Foundation and to Google for the opportunity, and to a327ex for writing a game worth taking apart.
+Thank you to the LabLua Foundation and to Google for the opportunity, and to [a327ex](https://github.com/a327ex) for writing a game worth taking apart.
