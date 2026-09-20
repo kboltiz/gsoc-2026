@@ -1,7 +1,7 @@
 # Google Summer of Code 2026
 
 - **Project:** [Evaluating Structured Reactive Patterns in Atmos](https://github.com/labluapucrio/gsoc/blob/main/2026/ideas.md#evaluating-structured-reactive-patterns-in-atmos)
-- **Organisation:** [LabLua Foundation](https://github.com/lablua)
+- **Organisation:** [LabLua Foundation](https://github.com/labluapucrio)
 - **Contributor:** [Atharv Sawarkar](https://github.com/kboltiz)
 - **Mentor:** [Francisco Sant'Anna](https://github.com/fsantanna)
 - **Port:** [kboltiz/SNKRX/atmos](https://github.com/kboltiz/SNKRX/tree/master/atmos)
